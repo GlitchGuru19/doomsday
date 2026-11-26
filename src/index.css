@@ -1,0 +1,305 @@
+/* ============================================================
+   GLOBAL: variables, reset, layout, navigation
+   ============================================================ */
+
+:root {
+  --accent: #22c55e;
+  --accent-dim: rgba(34, 197, 94, 0.18);
+  --accent-glow: rgba(34, 197, 94, 0.45);
+  --danger: #ef4444;
+
+  --bg: #0a0a0f;
+  --card: #14141c;
+  --card-hover: #1b1b26;
+  --text: #ffffff;
+  --sub: #9a9aab;
+  --border: rgba(255, 255, 255, 0.08);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  --nav-bg: rgba(10, 10, 15, 0.88);
+  --glow-bg: radial-gradient(ellipse at 50% -10%, rgba(34, 197, 94, 0.18), transparent 60%);
+
+  --radius: 20px;
+  --nav-h: 64px;
+  --font-display: 'Impact', 'Haettenschweiler', 'Arial Narrow Bold', 'Arial Black', sans-serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+body.light-mode {
+  --bg: #f4f6f5;
+  --card: #ffffff;
+  --card-hover: #f0f4f2;
+  --text: #0a0a0f;
+  --sub: #5b6068;
+  --border: rgba(10, 10, 15, 0.1);
+  --shadow: 0 10px 30px rgba(10, 10, 15, 0.12);
+  --nav-bg: rgba(255, 255, 255, 0.92);
+  --accent: #16a34a;
+  --accent-dim: rgba(22, 163, 74, 0.14);
+  --accent-glow: rgba(22, 163, 74, 0.3);
+  --glow-bg: radial-gradient(ellipse at 50% -10%, rgba(22, 163, 74, 0.14), transparent 60%);
+}
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  background-image: var(--glow-bg);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Layout ---------- */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px 24px;
+}
+
+.footer {
+  text-align: center;
+  color: var(--sub);
+  font-size: 0.8rem;
+  padding: 16px 16px calc(var(--nav-h) + 24px + env(safe-area-inset-bottom));
+}
+
+/* ---------- Shared buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: #04120a;
+  box-shadow: 0 6px 22px var(--accent-glow);
+}
+
+.btn--primary:hover {
+  box-shadow: 0 10px 30px var(--accent-glow);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1.5px solid var(--border);
+}
+
+.btn--ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn--danger {
+  background: transparent;
+  color: var(--danger);
+  border: 1.5px solid var(--danger);
+}
+
+.btn--danger:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* ---------- Top navigation (desktop only) ---------- */
+
+.topnav {
+  display: none;
+}
+
+/* ---------- Bottom navigation (mobile) ---------- */
+
+.bottomnav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--nav-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid var(--border);
+}
+
+.bottomnav__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: var(--sub);
+  transition: color 0.2s ease, transform 0.2s ease;
+  position: relative;
+}
+
+.bottomnav__item.is-active {
+  color: var(--accent);
+}
+
+.bottomnav__item.is-active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 36px;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.bottomnav__icon {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.bottomnav__label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- Desktop ---------- */
+
+@media (min-width: 768px) {
+  .main {
+    padding: 40px 32px 32px;
+  }
+
+  .bottomnav {
+    display: none;
+  }
+
+  .footer {
+    padding: 24px 16px 32px;
+  }
+
+  .topnav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 32px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topnav__brand {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  .topnav__small {
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    color: var(--sub);
+    font-weight: 700;
+  }
+
+  .topnav__big {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+
+  .topnav__links {
+    display: flex;
+    gap: 8px;
+  }
+
+  .topnav__link {
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sub);
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .topnav__link:hover {
+    color: var(--text);
+    background: var(--card);
+  }
+
+  .topnav__link.is-active {
+    color: var(--accent);
+    background: var(--accent-dim);
+  }
+}

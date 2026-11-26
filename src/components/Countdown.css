@@ -1,0 +1,270 @@
+.countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  text-align: center;
+}
+
+/* ---------- Header ---------- */
+
+.countdown__header {
+  padding-top: 8px;
+}
+
+.countdown__small {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 0.55em;
+  padding-left: 0.55em; /* balance trailing letter-spacing */
+  color: var(--text);
+}
+
+.countdown__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3rem, 17vw, 7.5rem);
+  line-height: 0.95;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  text-shadow: 0 0 30px var(--accent-glow), 0 0 80px var(--accent-dim);
+  animation: title-pulse 4s ease-in-out infinite;
+}
+
+@keyframes title-pulse {
+  0%,
+  100% {
+    text-shadow: 0 0 24px var(--accent-glow), 0 0 60px var(--accent-dim);
+  }
+  50% {
+    text-shadow: 0 0 38px var(--accent-glow), 0 0 100px var(--accent-glow);
+  }
+}
+
+.countdown__subtitle {
+  margin-top: 10px;
+  color: var(--sub);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  padding-left: 0.3em;
+}
+
+/* ---------- Timer ---------- */
+
+.countdown__stage {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+}
+
+.countdown__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.countdown__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 26px 10px 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease,
+    background 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.countdown__card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.8;
+}
+
+.countdown__card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  background: var(--card-hover);
+  box-shadow: var(--shadow), 0 0 28px var(--accent-dim);
+}
+
+.countdown__number {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 14vw, 4.6rem);
+  line-height: 1;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.countdown__label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  padding-left: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ---------- Finished state ---------- */
+
+.countdown__done {
+  padding: 48px 20px;
+  background: var(--card);
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: 0 0 50px var(--accent-glow);
+  animation: done-pulse 1.6s ease-in-out infinite;
+}
+
+.countdown__done-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 8vw, 3.4rem);
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  line-height: 1.15;
+}
+
+@keyframes done-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 30px var(--accent-glow);
+  }
+  50% {
+    box-shadow: 0 0 70px var(--accent-glow);
+  }
+}
+
+/* ---------- Watch party ---------- */
+
+.countdown__party {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.countdown__watching {
+  color: var(--sub);
+  font-size: 1rem;
+}
+
+.countdown__watching strong {
+  color: var(--text);
+}
+
+.countdown__avatars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.countdown__avatar,
+.countdown__more {
+  width: 46px;
+  height: 64px;
+  border-radius: 8px;
+  border: 3px solid var(--bg);
+  margin-left: -8px;
+  transition: transform 0.2s ease;
+}
+
+.countdown__avatar:first-child {
+  margin-left: 0;
+}
+
+.countdown__avatar {
+  object-fit: cover;
+  background: var(--card);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.countdown__avatar:hover {
+  transform: translateY(-4px) scale(1.08);
+}
+
+.countdown__more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: #04120a;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+/* ---------- Floating movie posters (desktop only) ---------- */
+
+.countdown__floaters {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .countdown {
+    gap: 36px;
+  }
+
+  .countdown__stage {
+    max-width: 880px;
+    padding: 30px 0;
+  }
+
+  .countdown__grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+
+  .countdown__floaters {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .countdown__floater {
+    position: absolute;
+    width: 48px;
+    height: 68px;
+    border-radius: 7px;
+    object-fit: cover;
+    border: 3px solid var(--accent);
+    box-shadow: 0 0 22px var(--accent-glow);
+    background: var(--card);
+    animation: float 5s ease-in-out infinite;
+  }
+
+  .countdown__floater:nth-child(1) { top: -34px; left: 4%; animation-delay: 0s; }
+  .countdown__floater:nth-child(2) { top: -40px; right: 6%; animation-delay: -1s; }
+  .countdown__floater:nth-child(3) { top: 42%; left: -34px; animation-delay: -2s; }
+  .countdown__floater:nth-child(4) { top: 46%; right: -34px; animation-delay: -3s; }
+  .countdown__floater:nth-child(5) { bottom: -36px; left: 12%; animation-delay: -4s; }
+  .countdown__floater:nth-child(6) { bottom: -34px; right: 14%; animation-delay: -2.5s; }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .countdown__title,
+  .countdown__done,
+  .countdown__floater {
+    animation: none;
+  }
+}
