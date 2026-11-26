@@ -345,6 +345,27 @@
   padding-top: 6px;
 }
 
+.faces__tick-all {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--accent);
+  background: var(--accent-dim);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.faces__tick-all:hover {
+  border-color: var(--accent);
+  background: var(--accent-glow);
+}
+
 @media (min-width: 620px) {
   .faces__presets { grid-template-columns: repeat(2, 1fr); }
   .faces__card {

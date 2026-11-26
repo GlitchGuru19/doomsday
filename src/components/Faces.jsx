@@ -99,6 +99,11 @@ export default function Faces({
     )))
   }
 
+  function toggleAll() {
+    const markWatched = watchedCount !== faces.length
+    setFaces((prev) => prev.map((item) => ({ ...item, watched: markWatched })))
+  }
+
   function rename(id, name) {
     setFaces((prev) => prev.map((item) => (item.id === id ? { ...item, name } : item)))
   }
@@ -186,6 +191,13 @@ export default function Faces({
           <div className="faces__progress-track" aria-label={`${progress}% complete`}>
             <span style={{ width: `${progress}%` }} />
           </div>
+          <button
+            className="faces__tick-all"
+            type="button"
+            onClick={toggleAll}
+          >
+            {watchedCount === faces.length ? 'Uncheck All' : '✓ Tick All'}
+          </button>
         </div>
       )}
 

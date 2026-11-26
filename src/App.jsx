@@ -186,7 +186,7 @@ export default function App() {
         )}
       </main>
 
-      <footer className="footer">Made for fans. Not affiliated with Marvel.</footer>
+      <footer className="footer">Built by Peter K · Made for fans · Not affiliated with Marvel</footer>
 
       <nav className="bottomnav" aria-label="Main">
         {TABS.map((tab) => (
